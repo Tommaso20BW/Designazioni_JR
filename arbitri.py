@@ -22,7 +22,7 @@ TOKEN = os.getenv("TELEGRAM_TOKEN", "").strip()
 CHAT_ID = os.getenv("CHAT_ID", "").strip()
 TIMEOUT = 30
 RETRIES = 4
-MAX_ARTICLES = 3  # quante news "designazioni" recenti controllare ad ogni run (Italia)
+MAX_ARTICLES = 6  # quante news "designazioni" recenti controllare ad ogni run (Italia)
 
 # =========================
 # UEFA
@@ -676,10 +676,15 @@ def parse_aia_matches(soup):
 
 
 def aia_article_links(soup):
+    """Articoli designazioni di Serie A, Coppa Italia e Supercoppa (anche le variazioni),
+    senza Serie B/C, Primavera e femminile, che non riguardano la prima squadra."""
     links = []
     for a in soup.find_all("a", href=True):
         href = a["href"].lower()
-        if "/news/" in href and "designazioni" in href and "giornata" in href:
+        slug = href.split("/news/", 1)[-1]
+        if "/news/" in href and "designazioni" in href \
+                and slug.startswith(("serie-a-", "coppa-italia", "supercoppa")) \
+                and not any(w in slug for w in ("primavera", "femminil", "women", "under")):
             links.append(urljoin(AIA, a["href"]))
     return list(dict.fromkeys(links))[:MAX_ARTICLES]
 
