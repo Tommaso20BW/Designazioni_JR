@@ -134,6 +134,20 @@
       },
       "url": "https://www.aia-figc.it/news/serie-a-enilive-designazioni-13a-giornata-28879/",
       "sent_at": "2026-11-26T12:01:11.532944+01:00"
+    },
+    "28888:JUVENTUS-SASSUOLO": {
+      "match": "JUVENTUS - SASSUOLO",
+      "date": "3/12",
+      "time": "21:00",
+      "roles": {
+        "ARBITRO": "Di Marco",
+        "ASSISTENTI": "Vecchi - Dei Giudici",
+        "IV": "Manganiello",
+        "VAR": "Paterna",
+        "AVAR": "Gargiglio"
+      },
+      "url": "https://www.aia-figc.it/news/coppa-italia-frecciarossa-designazioni-ottavi-di-finale-28888/",
+      "sent_at": "2026-12-01T14:25:55.600785+01:00"
     }
   }
 }
