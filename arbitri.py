@@ -16,7 +16,7 @@ from playwright.sync_api import sync_playwright
 
 ROME = ZoneInfo("Europe/Rome")
 BASE_DIR = Path(__file__).resolve().parent
-STATE_FILE = BASE_DIR / "data" / "designazioni.json"
+STATE_FILE = BASE_DIR / "designazioni.json"
 
 TOKEN = os.getenv("TELEGRAM_TOKEN", "").strip()
 CHAT_ID = os.getenv("CHAT_ID", "").strip()
