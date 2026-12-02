@@ -148,6 +148,20 @@
       },
       "url": "https://www.aia-figc.it/news/coppa-italia-frecciarossa-designazioni-ottavi-di-finale-28888/",
       "sent_at": "2026-12-01T14:25:55.600785+01:00"
+    },
+    "28895:JUVENTUS-UDINESE": {
+      "match": "JUVENTUS - UDINESE",
+      "date": "6/12",
+      "time": "18.00",
+      "roles": {
+        "ARBITRO": "Abisso",
+        "ASSISTENTI": "Rossi C. - Fontani",
+        "IV": "Crezzini",
+        "VAR": "Ghersini",
+        "AVAR": "Camplone"
+      },
+      "url": "https://www.aia-figc.it/news/serie-a-enilive-designazioni-14a-giornata-28895/",
+      "sent_at": "2026-12-02T14:12:16.880220+01:00"
     }
   }
 }
