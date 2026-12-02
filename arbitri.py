@@ -7,7 +7,7 @@ import unicodedata
 from datetime import datetime
 from difflib import SequenceMatcher
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import quote, urljoin
 from zoneinfo import ZoneInfo
 
 import requests
@@ -120,11 +120,44 @@ def save_state(state):
     tmp.replace(STATE_FILE)
 
 
+X_LIMITE = 280
+
+
+def peso_x(testo):
+    """Caratteri contati come X: lettere latine e punteggiatura 1, il resto 2 (emoji; una bandiera 2 in tutto)."""
+    n, meta = 0, False
+    for c in str(testo or ""):
+        cp = ord(c)
+        if 0x1F1E6 <= cp <= 0x1F1FF:                 # bandiera: due lettere, 2 in tutto
+            n += 0 if meta else 2
+            meta = not meta
+            continue
+        meta = False
+        if cp in (0x200D, 0xFE0F) or 0xE0020 <= cp <= 0xE007F:   # pezzi delle emoji composte
+            continue
+        n += 1 if cp <= 4351 or 8192 <= cp <= 8205 or 8208 <= cp <= 8223 or 8242 <= cp <= 8247 else 2
+    return n
+
+
+def testo_x(testo):
+    """Versione per X: ℹ️ prima della bandiera (ℹ️🇮🇹, ℹ️🇪🇺) e senza la firma 👉 @Juventus_Reborn."""
+    testo = re.sub(r"\s*👉\s*@Juventus_Reborn\s*$", "", testo)
+    return re.sub(r"(🇮🇹|🇪🇺)ℹ️", lambda m: "ℹ️" + m.group(1), testo, count=1)
+
+
+def tasto_x(testo):
+    """Tasto sotto il messaggio, come per le notizie da YouTube: apre X con il testo già scritto."""
+    peso = peso_x(testo)
+    etichetta = f"𝕏 Pubblica su X ({peso}/{X_LIMITE})" + (" ⚠️" if peso > X_LIMITE else "")
+    return {"inline_keyboard": [[{"text": etichetta, "url": "https://x.com/intent/post?text=" + quote(testo, safe="")}]]}
+
+
 def send_telegram(text, entities=None):
-    """Testo semplice + entities (emoji custom, grassetto). Niente parse_mode."""
+    """Testo semplice + entities (emoji custom, grassetto). Niente parse_mode. Sotto, il tasto per X."""
     if not TOKEN or not CHAT_ID:
         raise RuntimeError("Secret mancanti: configura TELEGRAM_TOKEN e CHAT_ID.")
-    payload = {"chat_id": CHAT_ID, "text": text, "disable_web_page_preview": True}
+    payload = {"chat_id": CHAT_ID, "text": text, "disable_web_page_preview": True,
+               "reply_markup": tasto_x(testo_x(text))}
     if entities:
         payload["entities"] = entities
     r = requests.post(
